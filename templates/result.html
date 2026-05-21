@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fitness Results</title>
+    <link rel="stylesheet" href="{{url_for('static',filename='style.css')}}">
+</head>
+
+<body>
+    <div class="container result-page">
+        <header class="hero">
+            <h1>Fitness Results</h1>
+            <p>Here’s your customized plan based on the information you provided.</p>
+        </header>
+
+        <div class="summary-cards">
+            <div class="card">
+                <h2>Calories Burned</h2>
+                <p>{{ calories }}</p>
+            </div>
+            <div class="card">
+                <h2>BMI</h2>
+                <p>{{ bmi }}</p>
+            </div>
+            <div class="card">
+                <h2>Goal</h2>
+                <p>{{ goal }}</p>
+            </div>
+        </div>
+
+        <section class="section-block">
+            <h3>Weekly Workout Plan</h3>
+            <div class="week-grid">
+                {% for item in workouts %}
+                    <article class="day-card">
+                        <h4>{{ item.day }}</h4>
+                        <p class="focus">{{ item.focus }}</p>
+                        <ul>
+                            {% for exercise in item.exercises %}
+                                <li>{{ exercise }}</li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h3>Best Exercises by Body Part</h3>
+            <div class="bodypart-grid">
+                {% for part, moves in exercises.items() %}
+                    <article class="part-card">
+                        <h4>{{ part }}</h4>
+                        <ul>
+                            {% for move in moves %}
+                                <li>{{ move }}</li>
+                            {% endfor %}
+                        </ul>
+                    </article>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="section-block">
+            <h3>Diet Plan</h3>
+            <ul class="diet-list">
+                {% for item in diets %}
+                    <li>{{ item }}</li>
+                {% endfor %}
+            </ul>
+        </section>
+
+        <div class="actions">
+            <a class="button secondary" href="/">Predict Again</a>
+        </div>
+    </div>
+</body>
+</html>
